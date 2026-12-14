@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier une personne</title>
+    <!-- Lien vers le CSS du dossier "static" (TP6 : slide 115) avec Jinja (slide 128) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="conteneur formulaire">
+        <!-- action vers la route /updatePerson et méthode POST (TP6 : slides 121, 131-132) -->
+        <form action="/updatePerson" method="POST">
+            <p>
+                <label for="id">ID:</label>
+                <input type="text" id="id" name="id">
+            </p>
+            <p>
+                <label for="nom">Nom:</label>
+                <input type="text" id="nom" name="nom">
+            </p>
+            <p>
+                <label for="prenom">Prénom:</label>
+                <input type="text" id="prenom" name="prenom">
+            </p>
+            <p>
+                <label for="points">Points:</label>
+                <input type="text" id="points" name="points">
+            </p>
+
+            <!-- Condition Jinja : on affiche l'erreur si app.py en a passé une (TP6 : slide 128) -->
+            {% if erreur %}
+            <p class="erreur">{{ erreur }}</p>
+            {% endif %}
+
+            <button type="submit" class="btn btn-bleu">Modifier</button>
+            <!-- Annuler : retour à la page d'accueil "/" -->
+            <a class="btn btn-bleu" href="/">Annuler</a>
+        </form>
+    </div>
+</body>
+</html>

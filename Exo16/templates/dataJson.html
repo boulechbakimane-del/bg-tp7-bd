@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Console Tableau</title>
+    <!-- Lien vers le CSS du dossier "static" (TP6 : slide 115) avec Jinja (slide 128) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="conteneur">
+        <!-- On affiche le JSON (persons, lignes, points) passé par app.py (TP6 : slides 126-128) -->
+        <p id="json">{{ donnees }}</p>
+        <a class="btn btn-bleu" href="/">Retour</a>
+    </div>
+</body>
+</html>

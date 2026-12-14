@@ -1,0 +1,99 @@
+/* style.css mis dans le dossier static de flask (vu dans le slide 115) */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+.conteneur {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: white;
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+#tableau {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#tableau th {
+    background-color: #0077b6;
+    color: white;
+    padding: 10px;
+}
+
+#tableau td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+#tableau td:first-child,
+#tableau td:last-child {
+    text-align: center;
+}
+
+#resume {
+    display: flex;
+    justify-content: space-between;
+    background-color: #eee;
+    padding: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+#container {
+    text-align: right;
+}
+
+#boutons {
+    text-align: right;
+    padding: 15px 5px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-left: 4px;
+    border: none;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-console   { background-color: #b8860b; }
+.btn-supprimer { background-color: red; }
+.btn-modifier  { background-color: black; }
+.btn-ajouter   { background-color: #00b300; }
+.btn-bleu      { background-color: #0070c0; padding: 10px 25px; font-size: 16px; }
+
+.formulaire {
+    max-width: 450px;
+    margin-top: 40px;
+    padding: 25px;
+}
+
+.formulaire label {
+    display: inline-block;
+    width: 70px;
+}
+
+.formulaire input {
+    padding: 5px;
+    width: 250px;
+}
+
+.erreur {
+    color: red;
+    font-weight: bold;
+}
+
+#json {
+    word-wrap: break-word;
+    font-family: "Times New Roman", serif;
+}

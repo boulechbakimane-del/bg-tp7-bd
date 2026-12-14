@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini-App</title>
+    <!-- Lien vers style.css dans le dossier static (TP6 : slide 115) ; syntaxe Jinja (slide 128) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="conteneur">
+
+        <table id="tableau">
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Boucle Jinja sur "persons" (TP6 : slides 136-140) -->
+                {% for p in persons %}
+                <tr>
+                    <!-- N° = id de la personne dans la base : c'est lui qu'on utilise pour modifier/supprimer -->
+                    <td>{{ p.id }}</td>
+                    <td>{{ p.nom }}</td>
+                    <td>{{ p.prenom }}</td>
+                    <td>{{ p.points }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div id="resume">
+            <span id="lignes">{{ lignes }} ligne(s)</span>
+            <span id="points">Total point(s)= {{ points }}</span>
+        </div>
+
+        <!-- Boutons de contrôle : chaque lien cible une route Flask (TP6 : slides 105-108) -->
+        <div id="boutons">
+            <a class="btn btn-console" href="{{ url_for('dataJson') }}">Console Tableau</a>
+            <a class="btn btn-supprimer" href="{{ url_for('formDelete') }}">Supprimer</a>
+            <a class="btn btn-modifier" href="{{ url_for('formUpdate') }}">Modifier</a>
+            <a class="btn btn-ajouter" href="{{ url_for('formAdd') }}">Ajouter</a>
+        </div>
+
+    </div>
+</body>
+</html>
